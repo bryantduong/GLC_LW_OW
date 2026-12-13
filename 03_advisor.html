@@ -44,6 +44,7 @@ svg{display:block;flex:none}
 .page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s3) var(--s2)}
 .phone-wrap{flex:none;position:relative;width:calc(429px*var(--k,1));height:calc(888px*var(--k,1))}
 .phone-wrap .stage{position:absolute;left:0;top:0;transform:scale(var(--k,1));transform-origin:0 0;filter:drop-shadow(0 24px 40px rgba(0,44,119,.18))}
+@media (max-width:1100px){.phone-wrap{overflow:hidden}}
 .foot{display:flex;align-items:center;gap:var(--s2);color:var(--ink-3)}
 .reset{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s2);border-radius:22px;color:var(--cyan-ink);font:600 13px/20px var(--text)}
 .reset:hover{background:var(--cyan-tint)}

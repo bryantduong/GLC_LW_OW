@@ -47,9 +47,9 @@ svg{display:block;flex:none}
 .pk[aria-current=true] .n{background:#fff;border-color:#fff;color:var(--navy)}
 .pk.home .n{border:0;width:auto}
 .arrow{color:#7C88A3}
-@media (max-width:560px){.arrow{display:none}.pk{padding:0 12px}.picker{gap:4px}}
-.phone-wrap{flex:none;width:calc(429px*var(--k,1));height:calc(888px*var(--k,1))}
-.phone-wrap .stage{transform:scale(var(--k,1));transform-origin:0 0;filter:drop-shadow(0 24px 40px rgba(0,44,119,.18))}
+@media (max-width:560px){.arrow{display:none}.pk{padding:0 12px}.picker{gap:4px;flex-wrap:wrap;justify-content:center}}
+.phone-wrap{position:relative;flex:none;width:calc(429px*var(--k,1));height:calc(888px*var(--k,1))}
+.phone-wrap .stage{position:absolute;left:0;top:0;transform:scale(var(--k,1));transform-origin:0 0;filter:drop-shadow(0 24px 40px rgba(0,44,119,.18))}
 
 /* ───────── Story panel (Story / Business case / Trust, beside the phone) ───────── */
 .story{width:464px;flex:none;padding:var(--s2) 0}
@@ -96,6 +96,12 @@ svg{display:block;flex:none}
 .ba em{font-style:normal;font-weight:600;color:var(--cyan-ink)}
 @media (max-width:1100px){
   .page{gap:var(--s4);padding:var(--s2)}
+  .phone-wrap{overflow:hidden}
+}
+@media (max-width:880px){
+  .page{flex-direction:column;align-items:center;gap:var(--s4);padding:var(--s2)}
+  .story{width:100%;max-width:464px}
+  .rail{width:100%;max-width:464px}
 }
 
 /* ───────── Device ───────── */
@@ -658,7 +664,10 @@ window.demo = async function (id) {
 };
 
 function fit() {
-  const k = Math.min(1, (innerHeight - 112) / 888, (innerWidth - 592) / 429);
+  const stacked = innerWidth <= 880;
+  const k = stacked
+    ? Math.min(1, (innerWidth - 32) / 429)
+    : Math.min(1, (innerHeight - 112) / 888, (innerWidth - 592) / 429);
   $('#wrap').style.setProperty('--k', Math.max(.32, k).toFixed(4));
 }
 addEventListener('resize', fit); fit();
