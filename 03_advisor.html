@@ -218,7 +218,7 @@ svg{display:block;flex:none}
 
             <!-- ═════ Dashboard ═════ -->
             <section class="view" data-view="home" aria-label="Dashboard">
-              <div class="head"><div><h1 tabindex="-1">Good morning, Anna</h1><p class="t-body">Monday 14 December.<br>Leo is your first meeting.</p></div></div>
+              <div class="head"><div><h1 tabindex="-1">Good morning, Adviser</h1><p class="t-body">Monday 14 December.<br>Leo is your first meeting.</p></div></div>
               <div class="stack">
                 <div class="card" data-major="app">
                   <div class="card-h t"><h2 class="t-title">Needs you today</h2><span class="t-cap" id="homen"></span></div>
@@ -357,12 +357,12 @@ const SUG = [
     body: 'He retires in about 10 years. Marco Bianchi joined each case.',
     cases: [['54, self-employed', 'Joined', 0], ['57, business owner', 'Joined', 0], ['53, employee', 'Joined later', 1]] },
 ];
-const DRAFT = 'Hello Mr Brunner, it’s Anna from Alpina. I’m calling for a regular check-in. How are things?';
+const DRAFT = 'Hello Mr Brunner, it’s Adviser from Alpina. I’m calling for a regular check-in. How are things?';
 /* The dashboard: one row per feature, in feature order. Each row knows its caption, when it is done and where it leads. */
 const HOME = [
-  { cap: 'Ideas from 3 similar cases', doneCap: 'Reviewed by Anna', cta: 'Start with Leo', done: s => s.sug > 0 || s.sugState === 'done', to: () => ({ tab: 'cases' }) },
+  { cap: 'Ideas from 3 similar cases', doneCap: 'Reviewed by Adviser', cta: 'Start with Leo', done: s => s.sug > 0 || s.sugState === 'done', to: () => ({ tab: 'cases' }) },
   { cap: 'Pension specialist for Leo', doneCap: 'Added to Leo’s plan', cta: 'Continue with Leo', done: s => s.sug === 1 && s.sugState === 'done', to: s => (s.sug === 1 ? { tab: 'cases' } : { tab: 'cases', sug: 1, sugState: 'open', edited: false }) },
-  { cap: 'Call Jonas Brunner first', doneCap: 'Outreach sent by Anna', cta: 'Open loans at risk', done: s => s.ew === 'sent', to: () => ({ tab: 'warn' }) },
+  { cap: 'Call Jonas Brunner first', doneCap: 'Outreach sent by Adviser', cta: 'Open loans at risk', done: s => s.ew === 'sent', to: () => ({ tab: 'warn' }) },
   { cap: 'Step 2 of 5 to adviser', doneCap: 'Booked · Thu 14:00', cta: 'Open the pathway', done: s => s.booked, to: () => ({ tab: 'path' }) },
 ];
 const nextUp = s => HOME.find(r => !r.done(s));
@@ -406,12 +406,12 @@ function dock() {
   if (tab === 'warn') {
     if (S.ew === 'list') return { ic: 'lock', note: 'The AI only flags. You decide what happens.', skip: null, b2: null, b1: 'Open Jonas Brunner' };
     if (S.ew === 'client') return { ic: 'lock', note: 'You decide. The AI takes no action on the loan.', skip: 'Not now', b2: null, b1: 'Plan outreach' };
-    if (S.ew === 'draft') return { ic: 'lock', note: 'The client is not told an AI flagged them.', skip: null, b2: 'Edit', b1: 'Send as Anna' };
+    if (S.ew === 'draft') return { ic: 'lock', note: 'The client is not told an AI flagged them.', skip: null, b2: 'Edit', b1: 'Send as Adviser' };
     if (S.ew === 'edit') return { ic: 'lock', note: 'Change the words, then send.', skip: null, b2: 'Cancel', b1: 'Save and send' };
-    return { ic: 'ok', note: 'Logged as Anna’s decision. Review in 30 days.', skip: null, b2: null, b1: 'See the staff pathway' };
+    return { ic: 'ok', note: 'Logged as Adviser’s decision. Review in 30 days.', skip: null, b2: null, b1: 'See the staff pathway' };
   }
   if (!S.booked) return { ic: 'users', note: '15% of your week is set aside to learn.', skip: null, b2: null, b1: 'Book the session' };
-  return { ic: 'ok', note: 'Anna gets the request.', skip: null, b2: null, b1: 'Back to dashboard' };
+  return { ic: 'ok', note: 'Adviser gets the request.', skip: null, b2: null, b1: 'Back to dashboard' };
 }
 
 function render() {
@@ -422,14 +422,14 @@ function render() {
   el.sugn.textContent = (S.sug + 1) + ' of ' + SUG.length;
   const done = S.sugState === 'done';
   el.sugchip.className = 'chip ' + (done ? 'ok' : 'cyan');
-  el.chiptx.textContent = done ? (S.edited ? 'Edited by Anna' : 'Approved by Anna') : 'AI suggestion';
+  el.chiptx.textContent = done ? (S.edited ? 'Edited by Adviser' : 'Approved by Adviser') : 'AI suggestion';
   el.rows.innerHTML = s.cases.map(([a, b, later]) => `<li class="row"><span class="dot${later ? ' later' : ''}"></span><span class="lbl t-body">${a}</span><span class="meta">${b}</span></li>`).join('');
 
   if (S.ew !== 'edit') el.drb.textContent = S.draft;
   el.drb.contentEditable = S.ew === 'edit' ? 'true' : 'false';
   const sent = S.ew === 'sent';
   el.drchip.className = 'chip ' + (sent ? 'ok' : 'cyan');
-  el.drchiptx.textContent = sent ? 'Sent by Anna' : 'AI draft';
+  el.drchiptx.textContent = sent ? 'Sent by Adviser' : 'AI draft';
 
   $('#steps').innerHTML = STEPS.map(([a, b, st]) => `<li class="row" data-state="${st}"><span class="st"><i class="st-p"></i><i class="st-a"></i><i class="st-o"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span><span class="lbl t-body">${a}</span><span class="meta">${b}</span></li>`).join('');
   el.nxt.textContent = S.booked ? 'Booked · Thu 14:00' : 'Thu 14:00 · with client consent';
@@ -493,8 +493,8 @@ const ACT = {
   cancel: () => swap(() => { S.sugState = 'open'; el.sugb.textContent = SUG[S.sug].body; }),
   editDraft: () => swap(() => { S.ew = 'edit'; }, 'Editing. Change the words, then send.').then(() => el.drb.focus()),
   cancelDraft: () => swap(() => { S.ew = 'draft'; }),
-  send: () => swap(() => { S.draft = el.drb.textContent.trim() || S.draft; S.ew = 'sent'; }, 'Sent by Anna. Logged as her decision.'),
-  approve: () => { const was = S.sugState; return swap(() => { S.edited = was === 'edit'; S.sugState = 'done'; }, S.edited || was === 'edit' ? 'Edited and approved by Anna.' : 'Approved by Anna.'); },
+  send: () => swap(() => { S.draft = el.drb.textContent.trim() || S.draft; S.ew = 'sent'; }, 'Sent by Adviser. Logged as her decision.'),
+  approve: () => { const was = S.sugState; return swap(() => { S.edited = was === 'edit'; S.sugState = 'done'; }, S.edited || was === 'edit' ? 'Edited and approved by Adviser.' : 'Approved by Adviser.'); },
   next: () => swap(() => { S.sug++; S.sugState = 'open'; S.edited = false; el.sugb.textContent = SUG[S.sug].body; }, 'Next suggestion.'),
   skip: () => (S.sug < SUG.length - 1 ? ACT.next() : go({ tab: 'warn' })),
   book: () => swap(() => { S.booked = true; }, 'Session booked for Thursday 14:00.'),
