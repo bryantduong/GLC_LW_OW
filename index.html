@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpina Bank · Digital client &amp; adviser platform</title>
+<style>
+  :root{
+    --navy:#002C77; --navy-700:#123F8F; --navy-tint:#E9EEF8;
+    --cyan:#009DE0; --cyan-ink:#00649C; --cyan-tint:#E3F4FC;
+    --ink:#0E1A33; --ink-2:#47546F; --ink-3:#5C6881;
+    --line:#E3E8F0; --snow:#F3F5F9; --white:#fff; --page:#EEF1F6;
+    --display:'Barlow Condensed','Arial Narrow',sans-serif;
+    --s1:8px; --s2:16px; --s3:24px;
+    --ease-io:cubic-bezier(.4,0,.2,1); --t-fast:200ms; --t-base:320ms;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font:400 14px/20px -apple-system,'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    color:var(--ink);background:var(--page);display:flex;flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+  :focus-visible{outline:3px solid var(--cyan-ink);outline-offset:2px;border-radius:10px}
+
+  /* ── Shell chrome ── */
+  header.shell{flex:none;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(0,44,119,.05)}
+  .top{
+    display:flex;align-items:center;gap:var(--s3);
+    padding:12px var(--s3);max-width:1240px;margin:0 auto;width:100%;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-text{display:flex;flex-direction:column;min-width:0}
+  .brand-text strong{font:700 20px/24px var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--navy)}
+  .brand-text span{font:400 12px/16px -apple-system,'Inter',sans-serif;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .apps{display:flex;align-items:center;gap:var(--s1);margin-left:auto;background:var(--snow);border-radius:14px;padding:4px}
+  .app{
+    display:flex;align-items:center;padding:9px 16px;border-radius:10px;
+    font-weight:600;font-size:14px;line-height:18px;
+    color:var(--ink-2);transition:background var(--t-fast) var(--ease-io),color var(--t-fast) var(--ease-io);
+  }
+  .app:hover{background:var(--navy-tint)}
+  .app.active{background:var(--navy);color:var(--white)}
+
+  /* ── Frame ── */
+  main.frame{flex:1;min-height:0;position:relative}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--page)}
+
+  @media (max-width:860px){
+    .top{flex-wrap:wrap;gap:10px}
+    .apps{margin-left:0;order:3;width:100%;justify-content:stretch}
+    .app{flex:1;justify-content:center}
+  }
+</style>
+</head>
+<body>
+<header class="shell">
+  <div class="top">
+    <div class="brand">
+      <svg width="21.8" height="24" viewBox="866.145 30.773 30.961 34.113" aria-hidden="true"><path fill="#002C77" d="M 866.667969 57.671875 C 866.144531 56.105469 868.007812 54.105469 868.792969 52.515625 C 870.609375 49.453125 872.519531 46.234375 874.605469 42.707031 C 876.328125 39.796875 877.988281 36.988281 879.230469 34.894531 C 880.019531 33.570312 880.605469 32.535156 881.003906 31.945312 C 881.699219 30.773438 882.140625 31.648438 882.632812 32.417969 C 885.316406 37.296875 894.363281 51.125 896.96875 56.828125 C 897.105469 57.65625 896.503906 58.910156 896.054688 59.777344 C 895.316406 61.171875 894.367188 62.996094 893.660156 63.8125 C 892.832031 64.886719 892.085938 63.933594 891.597656 63.097656 C 890.425781 61.128906 888.339844 57.164062 887.023438 54.871094 C 886.4375 53.839844 885.566406 52.570312 884.394531 53.65625 C 882.003906 56.128906 880.757812 52.765625 879.53125 50.9375 C 878.328125 49.011719 877.660156 48.738281 876.601562 50.863281 C 875.332031 53.316406 872.996094 58.058594 871.644531 60.707031 C 871.214844 61.378906 870.867188 62.523438 869.984375 62.503906 C 868.921875 62.234375 867.199219 59.246094 866.675781 57.734375 L 866.660156 57.675781 Z M 866.667969 57.671875"/></svg>
+      <div class="brand-text">
+        <strong>Alpina Bank</strong>
+        <span>Team Little Women, St. Gallen GLC</span>
+      </div>
+    </div>
+    <nav class="apps" role="tablist" aria-label="App selector">
+      <button class="app" data-app="client" role="tab" aria-selected="true">Client journey</button>
+      <button class="app" data-app="adviser" role="tab" aria-selected="false">Adviser assistant</button>
+    </nav>
+  </div>
+</header>
+<main class="frame">
+  <iframe id="frame" title="Alpina Bank demo"></iframe>
+</main>
+
+<script>
+  const FILES = {
+    client: { onboarding: '01_onboarding.html', account: '02_bank_acct.html' },
+    adviser: '03_advisor.html'
+  };
+
+  function parseHash() {
+    const parts = (location.hash || '').replace(/^#\/?/, '').split('/');
+    const app = parts[0] === 'adviser' ? 'adviser' : 'client';
+    const stage = parts[1] === 'account' ? 'account' : 'onboarding';
+    return { app, stage };
+  }
+
+  function fileFor(app, stage) {
+    return app === 'adviser' ? FILES.adviser : FILES.client[stage];
+  }
+
+  function render() {
+    const { app, stage } = parseHash();
+    document.querySelectorAll('[data-app]').forEach(function (b) {
+      const on = b.getAttribute('data-app') === app;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const target = fileFor(app, stage);
+    const frame = document.getElementById('frame');
+    if (frame.getAttribute('src') !== target) frame.src = target;
+  }
+
+  document.querySelectorAll('[data-app]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      location.hash = b.getAttribute('data-app') === 'adviser' ? '#/adviser' : '#/client/onboarding';
+    });
+  });
+
+  window.addEventListener('hashchange', render);
+
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'glc-nav' && e.data.file === FILES.client.account) {
+      if (location.hash !== '#/client/account') location.hash = '#/client/account';
+    }
+  });
+
+  if (!location.hash) history.replaceState(null, '', '#/client/onboarding');
+  render();
+</script>
+</body>
+</html>
