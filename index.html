@@ -73,54 +73,34 @@
   </div>
 </header>
 <main class="frame">
-  <iframe id="frame" title="Alpina Bank demo"></iframe>
+  <iframe id="app-frame" title="Alpina Bank demo"></iframe>
 </main>
 
 <script>
   const FILES = {
-    client: { onboarding: '01_onboarding.html', account: '02_bank_acct.html' },
+    client: '01_onboarding.html',
     adviser: '03_advisor.html'
   };
 
-  function parseHash() {
-    const parts = (location.hash || '').replace(/^#\/?/, '').split('/');
-    const app = parts[0] === 'adviser' ? 'adviser' : 'client';
-    const stage = parts[1] === 'account' ? 'account' : 'onboarding';
-    return { app, stage };
-  }
+  const frame = document.getElementById('app-frame');
 
-  function fileFor(app, stage) {
-    return app === 'adviser' ? FILES.adviser : FILES.client[stage];
-  }
-
-  function render() {
-    const { app, stage } = parseHash();
+  function show(app) {
     document.querySelectorAll('[data-app]').forEach(function (b) {
       const on = b.getAttribute('data-app') === app;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    const target = fileFor(app, stage);
-    const frame = document.getElementById('frame');
-    if (frame.getAttribute('src') !== target) frame.src = target;
+    const url = FILES[app];
+    if (frame.getAttribute('src') !== url) frame.src = url;
   }
 
   document.querySelectorAll('[data-app]').forEach(function (b) {
     b.addEventListener('click', function () {
-      location.hash = b.getAttribute('data-app') === 'adviser' ? '#/adviser' : '#/client/onboarding';
+      show(b.getAttribute('data-app'));
     });
   });
 
-  window.addEventListener('hashchange', render);
-
-  window.addEventListener('message', function (e) {
-    if (e.data && e.data.type === 'glc-nav' && e.data.file === FILES.client.account) {
-      if (location.hash !== '#/client/account') location.hash = '#/client/account';
-    }
-  });
-
-  if (!location.hash) history.replaceState(null, '', '#/client/onboarding');
-  render();
+  show('client');
 </script>
 </body>
 </html>
